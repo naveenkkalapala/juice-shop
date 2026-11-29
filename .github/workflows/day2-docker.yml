@@ -51,11 +51,14 @@ jobs:
 
       - name: Perform application smoke test
         run: |
+          echo "Waiting for Juice Shop to become ready..."
+
           curl --fail --silent --show-error \
             --retry 30 \
             --retry-delay 5 \
-            --retry-connrefused \
+            --retry-all-errors \
             --max-time 10 \
+            --retry-max-time 180 \
             http://127.0.0.1:3000/ \
             --output /dev/null
 
@@ -64,6 +67,14 @@ jobs:
       - name: Display container logs
         if: always()
         run: |
+          echo "=== Container status ==="
+          docker ps -a
+
+          echo "=== Container state ==="
+          docker inspect juice-shop-baseline \
+            --format '{{json .State}}' || true
+
+          echo "=== Application logs ==="
           docker logs juice-shop-baseline || true
 
       - name: Clean up container
