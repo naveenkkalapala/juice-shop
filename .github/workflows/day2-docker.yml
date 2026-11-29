@@ -1,0 +1,72 @@
+
+name: Day 2 - Docker Security
+
+on:
+  push:
+    branches:
+      - 'assessment/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-baseline:
+    name: docker-baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify Docker installation
+        run: docker --version
+
+      - name: Build original Docker image
+        run: |
+          docker build \
+            -f Dockerfile \
+            -t juice-shop:baseline \
+            .
+
+      - name: Inspect baseline image
+        run: |
+          docker images juice-shop
+
+          docker image inspect juice-shop:baseline \
+            --format 'Configured user: {{.Config.User}}'
+
+          docker image inspect juice-shop:baseline \
+            --format 'Image size in bytes: {{.Size}}'
+
+      - name: Run Juice Shop container
+        run: |
+          docker run -d \
+            --name juice-shop-baseline \
+            -p 127.0.0.1:3000:3000 \
+            juice-shop:baseline
+
+      - name: Perform application smoke test
+        run: |
+          curl --fail --silent --show-error \
+            --retry 30 \
+            --retry-delay 5 \
+            --retry-connrefused \
+            --max-time 10 \
+            http://127.0.0.1:3000/ \
+            --output /dev/null
+
+          echo "Juice Shop is responding successfully"
+
+      - name: Display container logs
+        if: always()
+        run: |
+          docker logs juice-shop-baseline || true
+
+      - name: Clean up container
+        if: always()
+        run: |
+          docker rm -f juice-shop-baseline || true
