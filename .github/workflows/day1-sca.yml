@@ -52,6 +52,37 @@ jobs:
       - name: Verify Trivy installation
         run: trivy --version
 
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Resolve npm dependencies for scanning
+        run: |
+          echo "Generating backend dependency lock file"
+
+          npm install \
+            --package-lock-only \
+            --ignore-scripts \
+            --no-audit \
+            --no-fund
+
+          echo "Generating frontend dependency lock file"
+
+          npm --prefix frontend install \
+            --package-lock-only \
+            --ignore-scripts \
+            --no-audit \
+            --no-fund
+
+          echo "Validating generated lock files"
+
+          for lockfile in package-lock.json frontend/package-lock.json; do
+            test -s "$lockfile"
+            jq -e '(.packages | length) > 1' "$lockfile"
+          done
+
       - name: Prepare reports directory
         run: mkdir -p "$RUNNER_TEMP/security-reports"
 
