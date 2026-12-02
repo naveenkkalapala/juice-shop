@@ -31,3 +31,20 @@ scripts/
 terraform/
 test/
 vagrant/
+
+# Security hardening - environment files
+**/.env
+**/.env.*
+
+# Security scanning configurations and test files
+.semgrep/
+.gitleaks.toml
+demo-only.txt
+
+# Security reports
+reports/
+security-reports/
+
+# Docker configuration files
+Dockerfile*
+.dockerignore

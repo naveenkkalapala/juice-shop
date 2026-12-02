@@ -90,3 +90,93 @@ jobs:
         if: always()
         run: |
           docker rm -f juice-shop-baseline || true
+
+  docker-hardened:
+    name: docker-hardened
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build hardened Docker image
+        run: |
+          docker build \
+            -f Dockerfile.hardened \
+            -t juice-shop:hardened \
+            .
+
+      - name: Inspect hardened image
+        run: |
+          docker images juice-shop
+
+          docker image inspect juice-shop:hardened \
+            --format 'Configured user: {{.Config.User}}'
+
+          docker image inspect juice-shop:hardened \
+            --format 'Image size in bytes: {{.Size}}'
+
+          test "$(docker image inspect juice-shop:hardened \
+            --format '{{.Config.User}}')" = "65532"
+
+      - name: Run hardened container
+        run: |
+          docker run -d \
+            --name juice-shop-hardened \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges:true \
+            --memory=2g \
+            --cpus=2 \
+            --pids-limit=256 \
+            -p 127.0.0.1:3000:3000 \
+            juice-shop:hardened
+
+      - name: Verify runtime security configuration
+        run: |
+          docker inspect juice-shop-hardened \
+            --format 'Dropped capabilities: {{json .HostConfig.CapDrop}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'Security options: {{json .HostConfig.SecurityOpt}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'Memory limit: {{.HostConfig.Memory}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'CPU limit: {{.HostConfig.NanoCpus}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'PID limit: {{.HostConfig.PidsLimit}}'
+
+      - name: Perform application smoke test
+        run: |
+          echo "Waiting for hardened Juice Shop..."
+
+          curl --fail --silent --show-error \
+            --retry 30 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --max-time 10 \
+            --retry-max-time 180 \
+            http://127.0.0.1:3000/ \
+            --output /dev/null
+
+          echo "Hardened Juice Shop is responding successfully"
+
+      - name: Display container logs
+        if: always()
+        run: |
+          docker ps -a
+
+          docker inspect juice-shop-hardened \
+            --format '{{json .State}}' || true
+
+          docker logs juice-shop-hardened || true
+
+      - name: Clean up container
+        if: always()
+        run: |
+          docker rm -f juice-shop-hardened || true
