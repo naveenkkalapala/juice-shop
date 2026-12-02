@@ -39,6 +39,53 @@ jobs:
         run: |
           semgrep --test .semgrep/rules/
 
+
+      - name: Demonstrate false positive detection
+        run: |
+          mkdir -p reports
+
+          STATUS=0
+
+          semgrep scan \
+            --config .semgrep/rules/custom.yml \
+            --no-rewrite-rule-ids \
+            --disable-nosem \
+            --severity ERROR \
+            --strict \
+            --error \
+            --metrics=off \
+            --text \
+            --json-output reports/false-positive-detected.json \
+            .semgrep/demo/false-positive.ts || STATUS=$?
+
+          echo "Semgrep exit code: $STATUS"
+
+          test "$STATUS" -eq 1
+
+          jq -e '
+            (.errors | length) == 0 and
+            (.results | length) == 1 and
+            .results[0].check_id == "acme-sequelize-template-sql"
+          ' reports/false-positive-detected.json
+
+          echo "PASS: Expected false positive detected"
+
+      - name: Demonstrate scoped false positive suppression
+        run: |
+          semgrep scan \
+            --config .semgrep/rules/custom.yml \
+            --no-rewrite-rule-ids \
+            --severity ERROR \
+            --strict \
+            --error \
+            --metrics=off \
+            --text \
+            --json-output reports/false-positive-reviewed.json \
+            .semgrep/demo/false-positive.ts
+
+          echo "PASS: Reviewed false positive no longer blocks"
+
+
       - name: Scan Juice Shop
         run: |
           mkdir -p reports
@@ -51,10 +98,12 @@ jobs:
             --json-output reports/semgrep.json \
             routes/
 
+
       - name: Upload scan results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: semgrep-report
-          path: reports/semgrep.json
-          if-no-files-found: warn
+          path: reports/
+          if-no-files-found: error
+          retention-days: 14
