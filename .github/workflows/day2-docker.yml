@@ -2,10 +2,7 @@
 name: Day 2 - Docker Security
 
 on:
-  push:
-    branches:
-      - 'assessment/**'
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read

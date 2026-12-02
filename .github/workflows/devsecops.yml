@@ -1,0 +1,70 @@
+
+name: DevSecOps Security Pipeline
+
+on:
+  push:
+    branches:
+      - 'assessment/**'
+  pull_request:
+    branches:
+      - master
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sast:
+    name: Static Application Security Testing
+    uses: ./.github/workflows/1-sast.yml
+
+  secrets:
+    name: Secrets Scanning
+    uses: ./.github/workflows/day1-secrets.yml
+
+  sca:
+    name: Software Composition Analysis
+    uses: ./.github/workflows/day1-sca.yml
+
+  container:
+    name: Container Security
+    uses: ./.github/workflows/day2-docker.yml
+
+  security-gate:
+    name: Security Gate
+    runs-on: ubuntu-latest
+    if: ${{ always() }}
+
+    needs:
+      - sast
+      - secrets
+      - sca
+      - container
+
+    steps:
+      - name: Evaluate security check results
+        env:
+          SAST_RESULT: ${{ needs.sast.result }}
+          SECRETS_RESULT: ${{ needs.secrets.result }}
+          SCA_RESULT: ${{ needs.sca.result }}
+          CONTAINER_RESULT: ${{ needs.container.result }}
+
+        run: |
+          echo "=== DevSecOps Security Gate ==="
+          echo "SAST:      $SAST_RESULT"
+          echo "Secrets:   $SECRETS_RESULT"
+          echo "SCA:       $SCA_RESULT"
+          echo "Container: $CONTAINER_RESULT"
+
+          if [[ "$SAST_RESULT" != "success" ||
+                "$SECRETS_RESULT" != "success" ||
+                "$SCA_RESULT" != "success" ||
+                "$CONTAINER_RESULT" != "success" ]]; then
+
+            echo "::error::Security gate failed."
+            echo "One or more mandatory checks did not pass."
+            exit 1
+          fi
+
+          echo "All mandatory security checks passed."

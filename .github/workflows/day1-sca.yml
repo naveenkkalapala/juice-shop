@@ -2,14 +2,7 @@
 name: Day 1 - SCA and SBOM
 
 on:
-  push:
-    branches:
-      - 'assessment/**'
-  pull_request:
-    branches:
-      - master
-      - main
-  workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
