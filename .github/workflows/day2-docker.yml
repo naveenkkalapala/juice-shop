@@ -1,0 +1,288 @@
+
+name: Day 2 - Docker Security
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-baseline:
+    name: docker-baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify Docker installation
+        run: docker --version
+    
+      - name: Inspect base image digests
+        run: |
+          echo "=== Node.js builder image ==="
+          docker buildx imagetools inspect node:24
+
+          echo "=== Distroless runtime image ==="
+          docker buildx imagetools inspect \
+            gcr.io/distroless/nodejs24-debian13
+
+      - name: Build original Docker image
+        run: |
+          docker build \
+            -f Dockerfile \
+            -t juice-shop:baseline \
+            .
+
+      - name: Inspect baseline image
+        run: |
+          docker images juice-shop
+
+          docker image inspect juice-shop:baseline \
+            --format 'Configured user: {{.Config.User}}'
+
+          docker image inspect juice-shop:baseline \
+            --format 'Image size in bytes: {{.Size}}'
+
+      - name: Run Juice Shop container
+        run: |
+          docker run -d \
+            --name juice-shop-baseline \
+            -p 127.0.0.1:3000:3000 \
+            juice-shop:baseline
+
+      - name: Perform application smoke test
+        run: |
+          echo "Waiting for Juice Shop to become ready..."
+
+          curl --fail --silent --show-error \
+            --retry 30 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --max-time 10 \
+            --retry-max-time 180 \
+            http://127.0.0.1:3000/ \
+            --output /dev/null
+
+          echo "Juice Shop is responding successfully"
+
+      - name: Display container logs
+        if: always()
+        run: |
+          echo "=== Container status ==="
+          docker ps -a
+
+          echo "=== Container state ==="
+          docker inspect juice-shop-baseline \
+            --format '{{json .State}}' || true
+
+          echo "=== Application logs ==="
+          docker logs juice-shop-baseline || true
+
+      - name: Clean up container
+        if: always()
+        run: |
+          docker rm -f juice-shop-baseline || true
+
+  docker-hardened:
+    name: docker-hardened
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build hardened Docker image
+        run: |
+          docker build \
+            -f Dockerfile.hardened \
+            -t juice-shop:hardened \
+            .
+
+      - name: Inspect hardened image
+        run: |
+          docker images juice-shop
+
+          docker image inspect juice-shop:hardened \
+            --format 'Configured user: {{.Config.User}}'
+
+          docker image inspect juice-shop:hardened \
+            --format 'Image size in bytes: {{.Size}}'
+
+          test "$(docker image inspect juice-shop:hardened \
+            --format '{{.Config.User}}')" = "65532"
+
+      - name: Run hardened container
+        run: |
+          docker run -d \
+            --name juice-shop-hardened \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges:true \
+            --memory=2g \
+            --cpus=2 \
+            --pids-limit=256 \
+            -p 127.0.0.1:3000:3000 \
+            juice-shop:hardened
+
+      - name: Verify runtime security configuration
+        run: |
+          docker inspect juice-shop-hardened \
+            --format 'Dropped capabilities: {{json .HostConfig.CapDrop}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'Security options: {{json .HostConfig.SecurityOpt}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'Memory limit: {{.HostConfig.Memory}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'CPU limit: {{.HostConfig.NanoCpus}}'
+
+          docker inspect juice-shop-hardened \
+            --format 'PID limit: {{.HostConfig.PidsLimit}}'
+
+      - name: Perform application smoke test
+        run: |
+          echo "Waiting for hardened Juice Shop..."
+
+          curl --fail --silent --show-error \
+            --retry 30 \
+            --retry-delay 5 \
+            --retry-all-errors \
+            --max-time 10 \
+            --retry-max-time 180 \
+            http://127.0.0.1:3000/ \
+            --output /dev/null
+
+          echo "Hardened Juice Shop is responding successfully"
+
+      - name: Display container logs
+        if: always()
+        run: |
+          docker ps -a
+
+          docker inspect juice-shop-hardened \
+            --format '{{json .State}}' || true
+
+          docker logs juice-shop-hardened || true
+
+      - name: Clean up container
+        if: always()
+        run: |
+          docker rm -f juice-shop-hardened || true
+
+      - name: Install Trivy
+        env:
+          TRIVY_VERSION: '0.76.2'
+        run: |
+          mkdir -p "$RUNNER_TEMP/trivy-bin"
+          cd "$RUNNER_TEMP/trivy-bin"
+
+          BASE_URL="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+          ARCHIVE="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          CHECKSUMS="trivy_${TRIVY_VERSION}_checksums.txt"
+
+          curl -fsSLO "$BASE_URL/$ARCHIVE"
+          curl -fsSLO "$BASE_URL/$CHECKSUMS"
+
+          echo "802e4ac1418ed967cd3c4b901f4f71ca00b7363ede67778665a22d9f13f58c83  $CHECKSUMS" | sha256sum -c -
+
+          grep " $ARCHIVE\$" "$CHECKSUMS" | sha256sum -c -
+
+          tar -xzf "$ARCHIVE" trivy
+
+          echo "$RUNNER_TEMP/trivy-bin" >> "$GITHUB_PATH"
+
+      - name: Verify Trivy installation
+        run: trivy --version
+
+      - name: Prepare container reports
+        run: mkdir -p "$RUNNER_TEMP/container-reports"
+
+      - name: Generate container SBOM
+        run: |
+          trivy image \
+            --image-src docker \
+            --format cyclonedx \
+            --output "$RUNNER_TEMP/container-reports/image-sbom.cdx.json" \
+            juice-shop:hardened
+
+          echo "Total image SBOM components:"
+
+          jq -e '(.components | length) | select(. > 0)' \
+            "$RUNNER_TEMP/container-reports/image-sbom.cdx.json"
+
+      - name: Scan container image for vulnerabilities
+        run: |
+          trivy image \
+            --image-src docker \
+            --scanners vuln \
+            --pkg-types os,library \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --timeout 10m \
+            --format json \
+            --output "$RUNNER_TEMP/container-reports/trivy-image.json" \
+            juice-shop:hardened
+
+      - name: Display container vulnerability summary
+        if: always()
+        run: |
+          REPORT="$RUNNER_TEMP/container-reports/trivy-image.json"
+
+          if [ -s "$REPORT" ]; then
+            echo "=== Scan targets and finding counts ==="
+
+            jq -r '
+              .Results[]? |
+              [
+                .Target,
+                .Class,
+                .Type,
+                ((.Vulnerabilities // []) | length)
+              ] | @tsv
+            ' "$REPORT"
+
+            echo "=== Findings by severity ==="
+
+            jq '
+              [.Results[]?.Vulnerabilities[]?]
+              | group_by(.Severity)
+              | map({
+                  severity: .[0].Severity,
+                  count: length
+                })
+            ' "$REPORT"
+
+            echo "=== Vulnerability details ==="
+
+            jq -r '
+              .Results[]?.Vulnerabilities[]? |
+              [
+                .VulnerabilityID,
+                .PkgName,
+                .InstalledVersion,
+                .Severity,
+                (.FixedVersion // "Not available")
+              ] | @tsv
+            ' "$REPORT"
+          else
+            echo "No container vulnerability report generated"
+            exit 1
+          fi
+
+      - name: Upload container security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: container-security-reports
+          path: ${{ runner.temp }}/container-reports/
+          if-no-files-found: error
+          retention-days: 14

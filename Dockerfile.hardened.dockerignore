@@ -1,0 +1,50 @@
+.ai/
+.claude/
+.codeium/
+.continue/
+.cursor/
+.devcontainer.json
+.git/
+.github/
+.idea/
+.junie/
+.mailmap
+.npmrc
+.nyc_output
+.playwright-mcp/
+/bom.json
+/bom.xml
+build/reports/
+coverage/
+cypress/
+dist/
+Dockerfile
+frontend/.angular/
+frontend/dist/
+frontend/node_modules/
+logs/
+monitoring/
+node_modules/
+rsn/
+screenshots/
+scripts/
+terraform/
+test/
+vagrant/
+
+# Security hardening - environment files
+**/.env
+**/.env.*
+
+# Security scanning configurations and test files
+.semgrep/
+.gitleaks.toml
+demo-only.txt
+
+# Security reports
+reports/
+security-reports/
+
+# Docker configuration files
+Dockerfile*
+.dockerignore
