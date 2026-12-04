@@ -1,0 +1,302 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17" type="device">
+  <diagram id="acme-implemented" name="Implemented pipeline">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Acme Financial Services | DevSecOps security pipeline" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=34;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="25" width="1500" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Implemented on GitHub Actions • OWASP Juice Shop • Assessment environment" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=18;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="52" y="72" width="1496" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="event" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="360" y="119" width="310" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="event1" value="Developer push / pull request" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="373" y="127" width="284" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="event2" value="Feature branch → master (PR)" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="373" y="157" width="284" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="orch" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#82A7CC;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="750" y="119" width="490" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="orch1" value="DevSecOps Security Pipeline" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=22;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="765" y="126" width="460" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="orch2" value="devsecops.yml • reusable workflow calls" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#285D91;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="765" y="157" width="460" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="event-orch" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="670" y="157" as="sourcePoint" />
+            <mxPoint x="750" y="157" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan-stem" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="995" y="195" as="sourcePoint" />
+            <mxPoint x="995" y="219" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan-bus" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="219" as="sourcePoint" />
+            <mxPoint x="1370" y="219" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="219" as="sourcePoint" />
+            <mxPoint x="230" y="247" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="219" as="sourcePoint" />
+            <mxPoint x="610" y="247" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="990" y="219" as="sourcePoint" />
+            <mxPoint x="990" y="247" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fan3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1370" y="219" as="sourcePoint" />
+            <mxPoint x="1370" y="247" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="job0" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AABBCD;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="247" width="360" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="head0" value="01  SAST" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="67" y="260" width="326" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="file0" value="1-sast.yml" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="67" y="294" width="326" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="tool0" value="Semgrep" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#285D91;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="67" y="327" width="326" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="body0" value="Custom JS/TS rules + tests&#10;False-positive demonstration&#10;Scan application routes" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#152B43;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="67" y="357" width="326" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact0" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#D9E3ED;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="64" y="444" width="332" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="arttext0" value="JSON: findings + demo reports" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="71" y="445" width="318" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="state0" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#FDEFF0;strokeColor=#FDEFF0;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="64" y="486" width="332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="statetext0" value="FAIL • 9 findings*" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#A52A31;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="70" y="486" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="job1" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AABBCD;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="247" width="360" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="head1" value="02  Secrets" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="447" y="260" width="326" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="file1" value="day1-secrets.yml" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="447" y="294" width="326" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="tool1" value="Gitleaks" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#285D91;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="447" y="327" width="326" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="body1" value="Scan feature commit history&#10;Redact detected credentials&#10;Fake-secret test on demo branch" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#152B43;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="447" y="357" width="326" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact1" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#D9E3ED;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="444" y="444" width="332" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="arttext1" value="JSON: secrets report" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="451" y="445" width="318" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="state1" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF7F1;strokeColor=#EAF7F1;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="444" y="486" width="332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="statetext1" value="PASS • clean branch" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#126749;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="450" y="486" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="job2" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AABBCD;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="810" y="247" width="360" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="head2" value="03  SCA + SBOM" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="827" y="260" width="326" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="file2" value="day1-sca.yml" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="827" y="294" width="326" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="tool2" value="Trivy filesystem" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#285D91;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="827" y="327" width="326" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="body2" value="Resolve npm lock files&#10;Backend + frontend dependencies&#10;High / Critical gate" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#152B43;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="827" y="357" width="326" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact2" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#D9E3ED;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="824" y="444" width="332" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="arttext2" value="JSON: findings + CycloneDX SBOM" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="831" y="445" width="318" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="state2" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#FDEFF0;strokeColor=#FDEFF0;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="824" y="486" width="332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="statetext2" value="FAIL • 31 findings*" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#A52A31;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="830" y="486" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="job3" value="" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#AABBCD;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="247" width="360" height="282" as="geometry" />
+        </mxCell>
+        <mxCell id="head3" value="04  Container security" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="260" width="326" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="file3" value="day2-docker.yml" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="294" width="326" height="23" as="geometry" />
+        </mxCell>
+        <mxCell id="tool3" value="Docker + Trivy image" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=20;fontColor=#285D91;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="327" width="326" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="body3" value="Baseline + hardened image builds&#10;Restricted runtime + smoke test&#10;Scan OS and app packages" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#152B43;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1207" y="357" width="326" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="artifact3" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#D9E3ED;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="1204" y="444" width="332" height="33" as="geometry" />
+        </mxCell>
+        <mxCell id="arttext3" value="JSON: findings + image SBOM" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1211" y="445" width="318" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="state3" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#FDEFF0;strokeColor=#FDEFF0;strokeWidth=0;" vertex="1" parent="1">
+          <mxGeometry x="1204" y="486" width="332" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="statetext3" value="FAIL • 39 findings*" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#A52A31;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="486" width="320" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="join0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="529" as="sourcePoint" />
+            <mxPoint x="230" y="557" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="529" as="sourcePoint" />
+            <mxPoint x="610" y="557" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="990" y="529" as="sourcePoint" />
+            <mxPoint x="990" y="557" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="join3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1370" y="529" as="sourcePoint" />
+            <mxPoint x="1370" y="557" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="joinbus" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="230" y="557" as="sourcePoint" />
+            <mxPoint x="1370" y="557" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="to-gate" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="557" as="sourcePoint" />
+            <mxPoint x="800" y="586" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="gate" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#FDEFF0;strokeColor=#C77A80;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="520" y="586" width="560" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="gatetitle" value="Aggregate Security Gate" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=24;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="535" y="596" width="530" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gatetext" value="needs + always() • all four jobs must succeed&#10;Observed integrated result: FAIL" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=16;fontColor=#A52A31;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="535" y="627" width="530" height="37" as="geometry" />
+        </mxCell>
+        <mxCell id="evidence" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="50" y="594" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="ev1" value="Evidence retained in Actions artifacts" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="65" y="603" width="390" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="ev2" value="Reports uploaded even when scans block." style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="65" y="630" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#F5F8FC;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="594" width="420" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="bo1" value="Isolated GitHub-hosted runners" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="603" width="390" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="bo2" value="Container binds to 127.0.0.1; no AWS deploy." style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="630" width="390" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="gate-protect" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="678" as="sourcePoint" />
+            <mxPoint x="800" y="705" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="protect" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF2FB;strokeColor=#82A7CC;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="520" y="705" width="560" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="prot1" value="GitHub branch ruleset • master" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=21;fontColor=#152B43;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="532" y="709" width="536" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="prot2" value="Required Security Gate • no bypass configured" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=15;fontColor=#285D91;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="532" y="738" width="536" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="decisionstem" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="767" as="sourcePoint" />
+            <mxPoint x="800" y="781" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="decisionbus" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=none;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="781" as="sourcePoint" />
+            <mxPoint x="980" y="781" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eligible" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="620" y="781" as="sourcePoint" />
+            <mxPoint x="620" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="blocked" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;strokeColor=#64748B;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="980" y="781" as="sourcePoint" />
+            <mxPoint x="980" y="797" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="allow" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#EAF7F1;strokeColor=#A4CDBB;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="455" y="797" width="330" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="allowt" value="PASS → Eligible for merge" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#126749;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="465" y="801" width="310" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="block" value="" style="rounded=1;arcSize=25;whiteSpace=wrap;html=1;fillColor=#FDEFF0;strokeColor=#C77A80;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry x="815" y="797" width="330" height="53" as="geometry" />
+        </mxCell>
+        <mxCell id="blockt" value="FAIL → Merge blocked" style="text;html=0;whiteSpace=wrap;overflow=hidden;align=center;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=17;fontColor=#A52A31;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="825" y="801" width="310" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="* Finding counts from separate validated scans; counts may vary by run. Pass path is policy intent, not a demonstrated all-green Juice Shop run." style="text;html=0;whiteSpace=wrap;overflow=hidden;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=14;fontColor=#526578;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="50" y="865" width="1500" height="23" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
